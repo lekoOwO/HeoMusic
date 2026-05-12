@@ -1,4 +1,4 @@
-import { getConverter } from "./opencc-rust.mjs"
+import { initOpenccRust, getConverter } from "https://esm.sh/opencc-rust@latest"
 
 let converter = null;
 
@@ -9,5 +9,6 @@ export async function translateFromUrl(url) {
 }
 
 export async function init(){
-    converter = await getConverter();
+    await initOpenccRust();
+    converter = getConverter();
 }
